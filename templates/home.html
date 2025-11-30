@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h1>Welcome to the ACNH Museum Tracker!</h1>
+    <p class="lead">Select a category to start tracking your collection.</p>
+    <hr class="my-4">
+    <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+            <a href="/fishes" class="card-link">
+                <div class="card h-100">
+                    <img src="{{ images.fish }}" class="card-img-top" alt="Fishes">
+                    <div class="card-body">
+                        <h5 class="card-title">Fishes</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <a href="/fossils" class="card-link">
+                <div class="card h-100">
+                    <img src="{{ images.fossil }}" class="card-img-top" alt="Fossils">
+                    <div class="card-body">
+                        <h5 class="card-title">Fossils</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <a href="/bugs" class="card-link">
+                <div class="card h-100">
+                    <img src="{{ images.bug }}" class="card-img-top" alt="Bugs">
+                    <div class="card-body">
+                        <h5 class="card-title">Bugs</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <a href="/sea_creatures" class="card-link">
+                <div class="card h-100">
+                    <img src="{{ images.sea_creature }}" class="card-img-top" alt="Sea Creatures">
+                    <div class="card-body">
+                        <h5 class="card-title">Sea Creatures</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

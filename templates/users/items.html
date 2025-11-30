@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <h2 class="mb-4">{{ user.username }}'s Collection</h2>
+  <h3 class="mt-4">Fish ({{ users_fish|length }}/{{ fish_total }})</h3>
+  <div class="row">
+    {% for i in users_fish %}
+      <div class="col-md-2 mb-4 d-flex align-items-stretch">
+        <div class="card" style="width: 100%;">
+          <img class="card-img-top" src="{{ i.img_url }}" alt="Card image cap{{ i.name }}">
+          <div class="card-body">
+            <p class="card-text">{{ i.name }}</p>
+            {% if i.catch_phrase %}
+            <p class="card-text">{{ i.catch_phrase }}</p>
+            {% endif %}
+            <form method="POST" action="/items/delete">
+              <input type="hidden" name="item_type" value="fish">
+              <input type="hidden" name="item_id" value="{{ i.id }}">
+              <button class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <h3 class="mt-4">Fossils ({{ users_fossil|length }}/{{ fossil_total }})</h3>
+  <div class="row">
+    {% for i in users_fossil %}
+      <div class="col-md-2 mb-4 d-flex align-items-stretch">
+        <div class="card" style="width: 100%;">
+          <img class="card-img-top" src="{{ i.img_url }}" alt="Card image cap{{ i.name }}">
+          <div class="card-body">
+            <p class="card-text">{{ i.name }}</p>
+            <form method="POST" action="/items/delete">
+              <input type="hidden" name="item_type" value="fossil">
+              <input type="hidden" name="item_id" value="{{ i.id }}">
+              <button class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <h3 class="mt-4">Sea Creatures ({{ users_seacreature|length }}/{{ sea_total }})</h3>
+  <div class="row">
+    {% for i in users_seacreature %}
+      <div class="col-md-2 mb-4 d-flex align-items-stretch">
+        <div class="card" style="width: 100%;">
+          <img class="card-img-top" src="{{ i.img_url }}" alt="Card image cap{{ i.name }}">
+          <div class="card-body">
+            <p class="card-text">{{ i.name }}</p>
+            {% if i.catch_phrase %}
+            <p class="card-text">{{ i.catch_phrase }}</p>
+            {% endif %}
+            <form method="POST" action="/items/delete">
+              <input type="hidden" name="item_type" value="sea_creature">
+              <input type="hidden" name="item_id" value="{{ i.id }}">
+              <button class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <h3 class="mt-4">Bugs ({{ users_bug|length }}/{{ bug_total }})</h3>
+  <div class="row">
+    {% for i in users_bug %}
+      <div class="col-md-2 mb-4 d-flex align-items-stretch">
+        <div class="card" style="width: 100%;">
+          <img class="card-img-top" src="{{ i.img_url }}" alt="Card image cap{{ i.name }}">
+          <div class="card-body">
+            <p class="card-text">{{ i.name }}</p>
+            {% if i.catch_phrase %}
+            <p class="card-text">{{ i.catch_phrase }}</p>
+            {% endif %}
+            <form method="POST" action="/items/delete">
+              <input type="hidden" name="item_type" value="bug">
+              <input type="hidden" name="item_id" value="{{ i.id }}">
+              <button class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

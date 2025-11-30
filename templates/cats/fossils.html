@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h2 class="mb-4">All Fossils</h2>
+    <div class="row">
+    {% for fossil in fossils %}
+      <div class="col-md-2 mb-4 d-flex align-items-stretch">
+        <div class="card" style="width: 100%;">
+          <img class="card-img-top" src="{{ fossil.img_url }}" alt="Card image cap{{ fossil.name }}">
+          <div class="card-body">
+            <p class="card-text">{{ fossil.name }}</p>
+            {% if g.user and fossil.id not in user_fossil_ids %}
+            <form method="POST" action="/items/add">
+              <input type="hidden" name="item_type" value="fossil">
+              <input type="hidden" name="item_id" value="{{ fossil.id }}">
+              <button class="btn btn-primary btn-sm">Add to Collection</button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}

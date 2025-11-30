@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h2 class="mb-4">All Bugs</h2>
+    <div class="row">
+    {% for bug in bugs %}
+      <div class="col-md-2 mb-4 d-flex align-items-stretch">
+        <div class="card" style="width: 100%;">
+          <img class="card-img-top" src="{{ bug.img_url }}" alt="Card image cap{{ bug.name }}">
+          <div class="card-body">
+            <p class="card-text">{{ bug.name }}</p>
+            {% if bug.catch_phrase %}
+            <p class="card-text">{{ bug.catch_phrase }}</p>
+            {% endif %}
+            {% if g.user and bug.id not in user_bug_ids %}
+            <div class="btn-group" role="group">
+              <form method="POST" action="/items/add" style="display: inline-block;">
+                <input type="hidden" name="item_type" value="bug">
+                <input type="hidden" name="item_id" value="{{ bug.id }}">
+                <button class="btn btn-primary btn-sm">Add to Collection</button>
+              </form>
+              <button class="btn btn-info btn-sm how-to-find-btn" data-item-name="{{ bug.name }}">How to find</button>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}
