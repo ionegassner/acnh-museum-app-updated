@@ -12,31 +12,32 @@
             <div class="form-group">
               <label id="cat-name" for="cat_name">Choose your item category:</label>
               <select class="form-control" id="cat_name" name="cat_name">
+                <option value="" selected disabled>-- Select a Category --</option>
                 {% for key, value in cats.items() %}
                   <option value="{{ key }}">{{ value }}</option>
                 {% endfor %}
               </select>
             </div>
 
-            <div id="secondary_form" class="form-group">
+            <div id="secondary_form" class="form-group" style="display: none;">
               <label id="secondary" for="secondary">Add your item:</label>
               <div id="fish">
-                <select id="fish" class="form-control" name="fish_name">
+                <select id="fish_select" class="form-control" name="fish_name">
                   {% for item in fish %}<option value="{{ item.name }}">{{ item.name }}</option>{% endfor %}
                 </select>
               </div>
               <div id="sea_creature">
-                <select id="sea_creature" class="form-control" name="sea_creature_name">
+                <select id="sea_creature_select" class="form-control" name="sea_creature_name">
                   {% for item in sea_creature %}<option value="{{ item.name }}">{{ item.name }}</option>{% endfor %}
                 </select>
               </div>
               <div id="fossil">
-                <select id="fossil" class="form-control" name="fossil_name">
+                <select id="fossil_select" class="form-control" name="fossil_name">
                   {% for item in fossil %}<option value="{{ item.name }}">{{ item.name }}</option>{% endfor %}
                 </select>
               </div>
               <div id="bug">
-                <select id="bug" class="form-control" name="bug_name">
+                <select id="bug_select" class="form-control" name="bug_name">
                   {% for item in bug %}<option value="{{item.name }}">{{ item.name }}</option>{% endfor %}
                 </select>
               </div>
@@ -48,4 +49,37 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const categorySelect = document.getElementById('cat_name');
+    const secondaryForm = document.getElementById('secondary_form');
+    const itemForms = {
+      fish: document.getElementById('fish'),
+      sea_creature: document.getElementById('sea_creature'),
+      fossil: document.getElementById('fossil'),
+      bug: document.getElementById('bug')
+    };
+
+    function toggleItemForms() {
+      const selectedCategory = categorySelect.value;
+
+      if (selectedCategory) { // Check if a real category is selected (not the placeholder)
+        secondaryForm.style.display = 'block'; // Show the "Add your item" section
+
+        // Hide all item dropdowns first
+        for (const key in itemForms) {
+          itemForms[key].style.display = 'none';
+        }
+
+        // Then show the correct one
+        if (itemForms[selectedCategory]) {
+          itemForms[selectedCategory].style.display = 'block';
+        }
+      }
+    }
+
+    categorySelect.addEventListener('change', toggleItemForms);
+  });
+</script>
 {% endblock %}

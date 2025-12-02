@@ -7,8 +7,10 @@ from models import User, Fish, UserFish, Fossil, UserFossil, UserBug, Bug, SeaCr
 import requests, random
 from forms import RegisterForm, LoginForm
 from sqlalchemy import exc
+from gemini import gemini_bp
 
 app = Flask(__name__)
+app.register_blueprint(gemini_bp, url_prefix='/gemini')
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://postgres:password@localhost:5432/acnh"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -16,7 +18,6 @@ app.config["SQLALCHEMY_ECHO"] = True
 app.config["SECRET_KEY"] = "secretpwdddd"
 
 connect_db(app)
-db.create_all()
 
 CURR_USER_KEY = "curr_user"
 
@@ -42,52 +43,6 @@ def get_all_items_by_type(type):
     response = requests.get(endpoint, headers=headers)
     response.raise_for_status()
     return response.json()
-
-@app.before_request
-def db_check():
-    if Fish.query.first():
-        return 
-    for cats in ITEMS:
-        resp = get_all_items_by_type(cats)
-        if cats == "fish":
-            for item in resp:
-                fish_data = Fish(
-                    name=item.get("name", ""),
-                    catch_phrase=item.get("catchphrase", ""),
-                    img_url=item.get("image_url", "")
-                )
-                db.session.add(fish_data)
-            db.session.commit()
-        elif cats == "sea":
-            for item in resp:
-                sea_data = SeaCreature(
-                    name=item.get("name", ""),
-                    catch_phrase=item.get("catchphrase", ""),
-                    img_url=item.get("image_url", "")
-                )
-                db.session.add(sea_data)
-            db.session.commit()
-        elif cats == "fossils":
-            for item in resp:
-                # Use the first fossil part's image_url if available
-                img_url = ""
-                if item.get("fossils") and len(item["fossils"]) > 0:
-                    img_url = item["fossils"][0].get("image_url", "")
-                fossil_data = Fossil(
-                    name=item.get("name", ""),
-                    img_url=img_url
-                )
-                db.session.add(fossil_data)
-            db.session.commit()
-        elif cats == "bugs":
-            for item in resp:
-                bug_data = Bug(
-                    name=item.get("name", ""),
-                    catch_phrase=item.get("catchphrase", ""),
-                    img_url=item.get("image_url", "")
-                )
-                db.session.add(bug_data)
-            db.session.commit()
 
 
 @app.before_request
@@ -387,4 +342,36 @@ def get_screatures_list():
     return render_template("cats/sea_creatures.html", sea_creatures=sea_creatures, user_seacreature_ids=user_seacreature_ids)
 
 if __name__ == "__main__":
-	app.run()
+    with app.app_context():
+        db.create_all()
+
+        # Check if the DB is empty and populate it if needed.
+        if not Fish.query.first():
+            print("Database is empty. Populating with data from Nookipedia...")
+            for cats in ITEMS:
+                resp = get_all_items_by_type(cats)
+                if cats == "fish":
+                    for item in resp:
+                        fish_data = Fish(name=item.get("name", ""), catch_phrase=item.get("catchphrase", ""), img_url=item.get("image_url", ""))
+                        db.session.add(fish_data)
+                elif cats == "sea":
+                    for item in resp:
+                        sea_data = SeaCreature(name=item.get("name", ""), catch_phrase=item.get("catchphrase", ""), img_url=item.get("image_url", ""))
+                        db.session.add(sea_data)
+                elif cats == "fossils":
+                    for item in resp:
+                        img_url = ""
+                        if item.get("fossils") and len(item["fossils"]) > 0:
+                            img_url = item["fossils"][0].get("image_url", "")
+                        fossil_data = Fossil(name=item.get("name", ""), img_url=img_url)
+                        db.session.add(fossil_data)
+                elif cats == "bugs":
+                    for item in resp:
+                        bug_data = Bug(name=item.get("name", ""), catch_phrase=item.get("catchphrase", ""), img_url=item.get("image_url", ""))
+                        db.session.add(bug_data)
+                
+                # Commit after each category
+                db.session.commit()
+            print("Database population complete.")
+
+    app.run()
